@@ -1,0 +1,8 @@
+{
+  "name": "AI Voice & Translation Studio",
+  "short_name": "AI Voice Studio",
+  "start_url": "/my-ai-voice-studio/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#38bdf8"
+}
