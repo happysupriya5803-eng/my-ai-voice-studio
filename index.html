@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Multi-Language & Character Voice Studio</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #090d16; color: #f8fafc; display: flex; justify-content: center; padding: 24px 14px; margin: 0; }
+    .card { background: #1e293b; padding: 26px; border-radius: 16px; width: 100%; max-width: 760px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); border: 1px solid #334155; }
+    h1 { margin: 0 0 6px; color: #38bdf8; font-size: 24px; }
+    .sub { color: #94a3b8; font-size: 13px; margin-bottom: 18px; }
+    label { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 13px; color: #cbd5e1; }
+    textarea, select { width: 100%; background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 8px; padding: 11px; font-size: 15px; box-sizing: border-box; }
+    textarea { height: 100px; resize: vertical; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    button { flex: 1; min-width: 140px; padding: 13px; border: none; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; color: #fff; }
+    .btn-mic { background: #e11d48; }
+    .btn-play { background: #2563eb; }
+    .btn-rec { background: #059669; }
+    .btn-stop { background: #475569; flex: 0.4; min-width: 80px; }
+    .box { background: #0f172a; padding: 12px; border-radius: 8px; margin-top: 14px; border: 1px solid #334155; font-size: 14px; display: none; }
+    .tip { font-size: 12px; color: #94a3b8; margin-top: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎙️ AI Multi-Language & Character Voice Studio</h1>
+    <div class="sub">15+ Languages • Neural Voices • Gender, Kid & Cartoon Shifting • Emotions • Audio Download</div>
+    <label>1. Enter Text or Speak via Microphone (Use !, ?, ... for automatic emotion)</label>
+    <textarea id="textInput" placeholder="Type in English, Hindi, Marathi, Japanese, Spanish, etc..."></textarea>
+    <div class="grid">
+      <div>
+        <label>2. Input Language (Mic & Translation Source)</label>
+        <select id="srcLang">
+          <option value="en-US">English</option>
+          <option value="hi-IN">Hindi (हिन्दी)</option>
+          <option value="mr-IN">Marathi (मराठी)</option>
+          <option value="ta-IN">Tamil (தமிழ்)</option>
+          <option value="te-IN">Telugu (తెలుగు)</option>
+          <option value="bn-IN">Bengali (বাংলা)</option>
+          <option value="ja-JP">Japanese (日本語)</option>
+          <option value="ko-KR">Korean (한국어)</option>
+          <option value="es-ES">Spanish (Español)</option>
+          <option value="fr-FR">French (Français)</option>
+          <option value="de-DE">German (Deutsch)</option>
+          <option value="ar-SA">Arabic (العربية)</option>
+          <option value="ru-RU">Russian (Русский)</option>
+          <option value="zh-CN">Chinese (中文)</option>
+        </select>
+      </div>
+      <div>
+        <label>3. Translate Output To</label>
+        <select id="targetLang" onchange="autoMatchVoice()">
+          <option value="none">No Translation (Keep Same Language)</option>
+          <option value="en">English</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="mr">Marathi (मराठी)</option>
+          <option value="ta">Tamil (தமிழ்)</option>
+          <option value="te">Telugu (తెలుగు)</option>
+          <option value="bn">Bengali (বাংলা)</option>
+          <option value="ja">Japanese (日本語)</option>
+          <option value="ko">Korean (한국어)</option>
+          <option value="es">Spanish (Español)</option>
+          <option value="fr">French (Français)</option>
+          <option value="de">German (Deutsch)</option>
+          <option value="ar">Arabic (العربية)</option>
+          <option value="ru">Russian (Русский)</option>
+          <option value="zh-CN">Chinese (中文)</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid">
+      <div>
+        <label>4. Select Neural / Natural Voice</label>
+        <select id="voiceSelect"></select>
+      </div>
+      <div>
+        <label>5. Character / Gender / Age Style</label>
+        <select id="characterStyle">
+          <option value="adult">Natural Adult (Default)</option>
+          <option value="female">Female Voice Shift (Higher)</option>
+          <option value="male">Male Voice Shift (Deeper)</option>
+          <option value="kid">Kid Voice (Child Pitch & Speed)</option>
+          <option value="chipmunk">Cartoon: Chipmunk / Squeaky</option>
+          <option value="monster">Cartoon: Giant / Monster</option>
+          <option value="robot">Cartoon: Space Droid</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid">
+      <div>
+        <label>6. Emotional Tone</label>
+        <select id="emotionStyle">
+          <option value="auto">Auto-Detect from Text (! ? ...)</option>
+          <option value="happy">Happy / Excited</option>
+          <option value="sad">Sad / Emotional</option>
+          <option value="angry">Angry / Urgent</option>
+          <option value="calm">Calm / Storytelling</option>
+        </select>
+      </div>
+      <div>
+        <label>7. Speaking Speed</label>
+        <select id="speedSelect">
+          <option value="0.85">Slow (0.85x)</option>
+          <option value="1.0" selected>Normal (1.0x)</option>
+          <option value="1.15">Fast (1.15x)</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-mic" onclick="startMic()">🎤 Speak (Voice Input)</button>
+      <button type="button" class="btn-play" onclick="runStudio(false)">▶ Translate & Speak</button>
+      <button type="button" class="btn-rec" onclick="runStudio(true)">⬇ Speak & Save Audio</button>
+      <button type="button" class="btn-stop" onclick="speechSynthesis.cancel()">■ Stop</button>
+    </div>
+    <div class="box" id="statusBox"></div>
+    <div class="tip">💡 <strong>Tip:</strong> Open in <strong>Microsoft Edge</strong> or <strong>Google Chrome</strong> for natural neural voices. When clicking <strong>Speak & Save Audio</strong>, select <strong>This Tab</strong> and check <strong>Share tab audio</strong> in the popup to download the audio file.</div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
