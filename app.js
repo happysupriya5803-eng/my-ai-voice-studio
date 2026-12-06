@@ -39,16 +39,29 @@ function startMic() {
   rec.onerror = () => showStatus("⚠️ Microphone error.");
   rec.start();
 }
-
 async function translateText(text, srcLang, tgtLang) {
   if (tgtLang === "none") return text;
   const src = srcLang.split("-")[0];
   if (src === tgtLang) return text;
-  const host = ["api", "mymemory", "translated", "net"].join(".");
-  const res = await fetch(`https://${host}/get?q=${encodeURIComponent(text)}&langpair=${src}|${tgtLang}`);
-  const data = await res.json();
-  if (data && data.responseData && data.responseData.translatedText) return data.responseData.translatedText;
-  throw new Error("Translation failed.");
+
+  try {
+    const gUrl = "https://googleapis.com" + encodeURIComponent(tgtLang) + "&dt=t&q=" + encodeURIComponent(text);
+    const gRes = await fetch(gUrl);
+    const gData = await gRes.json();
+    if (gData && gData[0]) {
+      return gData[0].map(part => part[0]).join("");
+    }
+  } catch (e) {}
+
+  const mUrl = "https://translated.net" + encodeURIComponent(text) + "&langpair=" + encodeURIComponent(src + "|" + tgtLang);
+  const mRes = await fetch(mUrl);
+  const mData = await mRes.json();
+  if (mData && mData.responseData && mData.responseData.translatedText) {
+    return mData.responseData.translatedText;
+  }
+  throw new Error("Translation service unreachable. Check your internet connection.");
+}
+
 }
 
 async function runStudio(recordAudio) {
