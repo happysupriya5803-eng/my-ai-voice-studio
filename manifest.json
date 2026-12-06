@@ -1,8 +1,19 @@
 {
+  "id": "/my-ai-voice-studio/",
   "name": "AI Voice & Translation Studio",
   "short_name": "AI Voice Studio",
+  "description": "Multi-language voice translation, character voices, and emotional speech studio.",
   "start_url": "/my-ai-voice-studio/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#090d16",
-  "theme_color": "#38bdf8"
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
